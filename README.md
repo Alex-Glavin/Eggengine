@@ -4,3 +4,4 @@
 This is eggengine, a collection of fun codes in one place.
 
 You can go to discussions, fifth from the left and chat and discuss the next game ideas.
+Or,  head to [The Wiki](https://github.com/everyone-likes-eggs/Eggengine/wiki)
