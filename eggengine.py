@@ -16,15 +16,12 @@ def egg_engine():
   RESET = "\033[0m"
   import importlib, help, time
   available_functions = {
-    "Blob Gamble": [["main"],["AlexSoup"]],
-    "Pixelquest": [["main"],["pixel quest"]],
-    "Hangman":[["play_hangman"],["Hangman"]],
+    "Blob Gamble": [["main"],["Blob_Gamble.py"]],
+    "Pixelquest": [["main"],["pixelquest.py"]],
+    "Hangman":[["play_hangman"],["Hangman.py"]],
     "Maze": [["gameloop"],["maze"]],
-    "Bulls and Cows": [["bull_cow"], ["Bulls_and_cows.py"]],
-    "TextRPG":[["load_game"],["AlexSzoupRpg"]], 
-    "Plane Clash":[["play_game"],["Planeclash"]],
-    "H_Alpha_RPG":[["gameloop"],["H_alpha_RPG"]],
-    "dogfightgame":[["launch_dogfight"],["dogfightgame"]],
+    "Bulls and Cows": [["bull_cow"], ["bulls_and_cows.py"]],
+    "dogfightgame":[["launch_dogfight"],["Dogfight.py"]],
     "clear": [],
   }
   func_names = []
