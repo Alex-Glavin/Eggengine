@@ -153,5 +153,4 @@ def start_chat():
     app = ChatApp(root)
     root.mainloop()
 
-if __name__ == "__main__":
-    start_chat()
+start_chat()
