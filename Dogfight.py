@@ -391,6 +391,7 @@ def launch_dogfight(master=None):
     return game
 
 
+
 #if __name__ == "__main__":
     #launch_dogfight()
 #just need to start with the launch_dogfight(), thats all to run it. 
