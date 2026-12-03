@@ -1,8 +1,8 @@
 #--------------------------------------------
-#-----PixelQuest Version 5.1.38--------------
+#-----PixelQuest Version 5.1.39--------------
 #--------------------------------------------
 #-----Created:       25 Nov 2026 | 15:08-----
-#-----Last modified: 30 Nov 2026 | 20:36-----
+#-----Last modified: 03 Dec 2026 | 12:49-----
 #--------------------------------------------
 #-----Created by Dan-------------------------
 #--------------------------------------------
@@ -51,6 +51,7 @@
 #-36--Slowed down gameloop to 5fps-----------
 #-37--Added audio files for sound effects----
 #-38--Added map capabilities-----------------
+#-39--Fixed audio bugs with emulator---------
 
 #--------------------------------------------
 #-----Tkinter--------------------------------
@@ -241,11 +242,11 @@ def get_time():
 #--------------------------------------------
 
 def play_audio_init():
+  global audio_error
   audio_error = False
   try:
     pygame.mixer.init()
   except pygame.error:
-    global audio_error
     audio_error = True
     time = get_time()
     print(f"{TEXT_RED}NO AUDIO: {time:.3f}{RESET}")
@@ -253,16 +254,17 @@ def play_audio_init():
   print(f"{TEXT_BLUE}Initiated audio: {time:.3f}{RESET}")
 
 def play_audio_load(filename):
+  global audio_error
   if not audio_error:
     try:
         pygame.mixer.music.load(filename)
     except pygame.error:
-      global audio_error
       audio_error = True
       time = get_audio()
       print(f"{TEXT_RED}NO AUDIO: {time:.3f}{RESET}")
 
 def play_audio(filename):
+  global audio_error
   if not audio_error:
     try:
       play_audio_load(filename)
@@ -270,12 +272,12 @@ def play_audio(filename):
       time = get_time()
       print(f"{TEXT_BLUE}Playing audio: {filename} {time:.3f}{RESET}")
     except pygame.error:
-      global audio_error
       audio_error = True
       time = get_audio()
       print(f"{TEXT_RED}NO AUDIO: {time:.3f}{RESET}")
 
 def play_audio_sfx(filename):
+  global audio_error
   if not audio_error:
     try:
       sound = pygame.mixer.Sound(filename)
@@ -283,30 +285,29 @@ def play_audio_sfx(filename):
       time = get_time()
       print(f"{TEXT_BLUE}Playing sfx: {filename} {time:.3f}{RESET}")
     except pygame.error:
-      global audio_error
       audio_error = True
       time = get_audio()
       print(f"{TEXT_RED}NO AUDIO: {time:.3f}{RESET}")
 
 def play_audio_stop(filename):
+  global audio_error
   if not audio_error:
     try: 
       pygame.mixer.music.stop()
       print(f"{TEXT_BLUE}Stopping audio: {filename} {time:.3f}{RESET}")
     except pygame.error:
-      global audio_error
       audio_error = True
       time = get_audio()
       print(f"{TEXT_RED}NO AUDIO: {time:.3f}{RESET}")
 
 def play_audio_pause(filename):
+  global audio_error
   if not audio_error:
     try:
       pygame.mixer.music.pause()
       time = get_time()
       print(f"{TEXT_BLUE}Pausing audio: {filename} {time:.3f}{RESET}")
     except pygame.error:
-      global audio_error
       audio_error = True
       time = get_audio()
       print(f"{TEXT_RED}NO AUDIO: {time:.3f}{RESET}")
@@ -466,7 +467,7 @@ def mouse_click(event):
 #--------------------------------------------
 
 def init_game_var():
-  global name, hp, mp, max_hp, max_mp, lvl, x, y, c_x, c_y, cam_x, cam_y, is_gameloop, key, screen_x1, screen_x2, screen_y1, screen_y2, mapname, tile_size_x, tile_size_y, current_screen, char_x, char_y, width, height, screen_resolution
+  global name, hp, mp, max_hp, max_mp, lvl, x, y, c_x, c_y, cam_x, cam_y, is_gameloop, key, screen_x1, screen_x2, screen_y1, screen_y2, mapname, tile_size_x, tile_size_y, current_screen, char_x, char_y, width, height, screen_resolution, audio_error
 
   current_screen = "game screen"
   screen_x1 = 30
@@ -497,6 +498,8 @@ def init_game_var():
   is_gameloop = False
   key = ""
   mapname = ramu_castle_map
+
+  audio_error = False
 
 def maps():
   global ramu_castle_map, ramu_castle_map_floor_2, world_map, ladar, ladar_floor_1, ladar_floor_2, twilight_town
