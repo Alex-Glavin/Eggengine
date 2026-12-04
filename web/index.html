@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="The Eggengine community arcade. Play quick games straight from your browser.">
+<meta name="theme-color" content="#121a14">
+<title>Eggengine Arcade</title>
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./arcade.mjs"></script>
+</head>
+<body>
+<header class="bar shell"><a class="brand" href="./"><span class="mark" aria-hidden="true"></span> Eggengine</a><a href="https://github.com/everyone-likes-eggs/Eggengine">GitHub <span aria-hidden="true">↗</span></a></header>
+<main class="shell">
+  <section class="hero"><div><p class="kicker">THE COMMUNITY ARCADE</p><h1>Crack open<br> a game<span>.</span></h1><p class="intro">Two Eggengine classics, playable right here. Pick a cartridge and go.</p></div><div class="art" aria-hidden="true"><div class="orbit ring-one"></div><div class="orbit ring-two"></div><div class="egg"></div><span>▲</span><i>✦</i></div></section>
+  <section id="arcade" aria-labelledby="arcade-title">
+    <div class="section-head"><h2 id="arcade-title">Choose a game</h2><span class="kicker">01 / 02</span></div>
+    <div class="cards">
+      <button type="button" class="game active" id="choose-hangman" aria-pressed="true"><span class="card-icon" aria-hidden="true">A_</span><span><strong>Hangman</strong><small>Find the hidden word</small></span><span aria-hidden="true">↗</span></button>
+      <button type="button" class="game" id="choose-bulls" aria-pressed="false"><span class="card-icon number" aria-hidden="true">01</span><span><strong>Bulls &amp; Cows</strong><small>Crack the four-digit code</small></span><span aria-hidden="true">↗</span></button>
+    </div>
+    <p class="global-notice" id="arcade-notice" hidden></p>
+    <noscript><p class="global-notice">These browser games need JavaScript. The original Python games are on GitHub.</p></noscript>
+    <section class="console" id="hangman" aria-labelledby="hang-title">
+      <div class="console-title"><div><p class="kicker">CARTRIDGE 01</p><h3 id="hang-title">Hangman</h3></div><button type="button" data-reset="hangman" class="subtle">New word</button></div>
+      <p class="instructions">Guess a letter. Six wrong guesses ends the round.</p>
+      <p id="word" class="word" aria-label="Hidden word"></p>
+      <p id="hang-state" class="feedback" role="status"></p>
+      <div class="keyboard" id="letters" aria-label="Letter choices"></div>
+    </section>
+    <section class="console" id="bulls" aria-labelledby="bulls-title" hidden>
+      <div class="console-title"><div><p class="kicker">CARTRIDGE 02 / ORIGINAL BY DAN</p><h3 id="bulls-title">Bulls &amp; Cows</h3></div><button type="button" data-reset="bulls" class="subtle">New code</button></div>
+      <p class="instructions">A bull is the right digit in the right place. A cow is the right digit in the wrong place. Digits can repeat.</p>
+      <form id="guess-form"><label for="guess">Four-digit guess</label><div class="form-row"><input id="guess" name="guess" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="1234" pattern="[1-9][0-9]{3}" required><button type="submit">Guess</button></div></form>
+      <p id="bull-state" class="feedback" role="status"></p>
+      <ol id="attempts" class="attempts" aria-label="Guess history"></ol>
+    </section>
+  </section>
+</main>
+<footer class="shell"><span>Made by the Eggengine community</span><span>Website setup prepared for <a href="https://vorrun.com/">Vorrun</a></span></footer>
+</body>
+</html>
