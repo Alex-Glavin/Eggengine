@@ -6,6 +6,7 @@
 <meta name="description" content="The Eggengine community arcade. Play quick games straight from your browser.">
 <meta name="theme-color" content="#121a14">
 <title>Eggengine Arcade</title>
+<link rel="icon" href="./egg.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./style.css">
 <script type="module" src="./arcade.mjs"></script>
 </head>
@@ -17,23 +18,23 @@
       <p class="kicker serial"><span></span> SERIES 01 / WEB ARCADE</p>
       <h1>Eggengine<br>Arcade<span>.</span></h1>
       <p class="intro">The Eggengine crew’s original games, reloaded for your browser.</p>
-      <p class="hint"> <kbd>←</kbd> <kbd>→</kbd> select &nbsp; <kbd>Enter</kbd> play</p>
+      <div id="cartridge-list" class="cartridge-list" aria-label="Game cartridges"></div><p class="hint"> <kbd>←</kbd> <kbd>→</kbd> select &nbsp; <kbd>Enter</kbd> play</p>
     </div>
     <div class="cabinet">
       <div class="marquee"><b aria-hidden="true">✦</b> EGG<span>ENGINE</span> <b aria-hidden="true">✦</b></div>
       <div class="bezel">
         <div class="screen" id="cabinet-screen">
-          <div class="screen-top"><span>● CARTRIDGE <span id="slot-no">01</span></span><span>01—02</span></div>
+          <div class="screen-top"><span>● CARTRIDGE <span id="slot-no">01</span></span><span id="slot-total"></span></div>
           <div id="cart-symbol" aria-hidden="true" class="cart-symbol">A_</div>
-          <h2 id="arcade-title">Hangman</h2>
+          <h2 id="arcade-title" aria-live="polite">Hangman</h2>
           <p id="cart-note">Find the hidden word.</p>
         </div>
       </div>
       <div class="deck">
         <div class="stick" aria-hidden="true"><i></i></div>
         <div class="selectors" aria-label="Select cartridge">
-          <button type="button" id="choose-hangman" aria-label="Select Hangman" aria-pressed="true">01</button>
-          <button type="button" id="choose-bulls" aria-label="Select Bulls &amp; Cows" aria-pressed="false">02</button>
+          <button type="button" id="previous-cartridge" aria-label="Previous cartridge">←</button>
+          <button type="button" id="next-cartridge" aria-label="Next cartridge">→</button>
         </div>
         <button class="play" id="play-cartridge" type="button" aria-controls="hangman">PLAY</button>
       </div>
@@ -56,6 +57,11 @@
       <form id="guess-form"><label for="guess">Four-digit guess</label><div class="form-row"><input id="guess" name="guess" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="1234" pattern="[1-9][0-9]{3}" required><button type="submit">Guess</button></div></form>
       <p id="bull-state" class="feedback" role="status"></p>
       <ol id="attempts" class="attempts" aria-label="Guess history"></ol>
+    </section>
+    <section class="console port-console" id="port-console" aria-labelledby="port-title" hidden>
+      <button type="button" class="back" data-eject>← Cabinet</button>
+      <div class="console-title"><div><p id="port-credit" class="kicker"></p><h3 id="port-title" tabindex="-1"></h3></div><a id="port-direct" class="subtle">Full page</a></div>
+      <div id="port-container"></div>
     </section>
   </section>
 </main>

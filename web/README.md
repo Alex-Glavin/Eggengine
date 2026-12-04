@@ -1,7 +1,8 @@
 # Eggengine web arcade
 
-The arcade is a standalone static site. It adds browser versions of the existing **Hangman** and **Bulls and Cows** games. The originals, their credits and the Python launcher are unchanged. Games that need desktop Python libraries still run from the original checkout.
+The arcade is a standalone static site with the seven distinct Eggengine games playable in-browser: Hangman, Bulls & Cows, Blob Gamble, Maze, PixelQuest, Dogfight, and PlaneClash. The browser ports adapt the original mechanics and preserve creator credits. The original Python files and launcher are unchanged.
 
+Use the numbered cartridge list or the cabinet arrows (keyboard left/right also work) to choose a game, then press Play. The larger games load on demand only while selected; Full page opens the original browser port on its own. The separate desktop chat utility is not a game and is not included.
 ## Local preview
 
 From the repository root:
