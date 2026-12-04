@@ -18,14 +18,14 @@ button{border:1px solid var(--line);border-radius:7px;background:#182635;color:v
 .status{margin:8px 0 0;min-height:1.5em;color:var(--mist);font-size:13px}.controls{display:grid;grid-template-columns:repeat(3,44px);grid-template-rows:repeat(2,44px);gap:4px}.up{grid-column:2}.left{grid-column:1;grid-row:2}.down{grid-column:2;grid-row:2}.right{grid-column:3;grid-row:2}
 footer{margin-top:10px}.legend{display:flex;flex-direction:column;gap:5px}.door-tag{color:var(--amber)}.room-change{animation:arrive .27s ease-out}@keyframes arrive{from{opacity:.5;transform:scale(.995)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}@media(max-width:330px){.board{gap:1px}.metrics{gap:3px}.metrics .chip{font-size:10px;padding:4px}}
 </style>
-</head>
+<link rel="stylesheet" href="../chrome.css"></head>
 <body>
 <main>
 <header><div><div class="kicker">EGGENGINE / EXPLORATION CARTRIDGE</div><h1>Maze</h1><p>Created by Dan <span aria-hidden="true">·</span> Find out what lies beyond each door.</p></div><button id="reset" type="button">New maze</button></header>
 <div class="metrics" aria-label="Maze progress"><span class="chip stat">Sector<strong id="sector">0, 0</strong></span><span class="chip stat">Rooms found<strong id="rooms">1</strong></span><span class="chip stat">Moves<strong id="moves">0</strong></span></div>
 <div class="board" id="board" tabindex="0" role="group" aria-label=" maze board; arrow keys or W A S D to move" aria-describedby="status"></div>
 <p class="status" id="status" role="status" aria-live="polite">Starting room. Head north through the amber doors.</p>
-<footer><div class="legend"><span>WASD / arrows to explore</span><span class="door-tag">Amber arrows = passages</span></div><div class="controls" role="group" aria-label="Touch movement"><button class="up" aria-label="Move up" type="button" data-dir="up">↑</button><button class="left" aria-label="Move left" type="button" data-dir="left">←</button><button class="down" aria-label="Move down" type="button" data-dir="down">↓</button><button class="right" aria-label="Move right" type="button" data-dir="right">→</button></div></footer>
+<footer><div class="legend"><span>WASD / arrows to explore</span><span class="door-tag">Amber arrows = passages</span></div><div class="controls" role="group" aria-label="Touch movement"><button class="up" aria-label="Move up" type="button" data-dir="up">Up</button><button class="left" aria-label="Move left" type="button" data-dir="left">Left</button><button class="down" aria-label="Move down" type="button" data-dir="down">Down</button><button class="right" aria-label="Move right" type="button" data-dir="right">Right</button></div></footer>
 </main>
 <script>
 "use strict";

@@ -8,14 +8,14 @@ let active="hangman", hang, bulls, closed=false;
 
 
 const cartridges=[
-  {id:"hangman",name:"Hangman",symbol:"A_",note:"Find the hidden word."},
-  {id:"bulls",name:"Bulls & Cows",symbol:"0¹",note:"Crack the four-digit code."},
-  {id:"blob",name:"Blob Gamble",symbol:"◆",note:"Take a chance on the next blob.",path:"blob"},
-  {id:"maze",name:"Maze",symbol:"▦",note:"Find a route through the maze.",path:"maze"},
-  {id:"pixelquest",name:"PixelQuest",symbol:"✹",note:"Step into Dan’s pixel adventure.",path:"pixelquest"},
-  {id:"dogfight",name:"Dogfight",symbol:"◄",note:"Take control and stay airborne.",path:"dogfight"},
-  {id:"planeclash",name:"PlaneClash",symbol:"▲",note:"Ben’s arcade flight game.",path:"planeclash"},
-  {id:"eggchase",name:"Egg Chase",symbol:"●",note:"Eat every crumb and escape the yolk patrol.",path:"eggchase"},
+  {id:"hangman",name:"Hangman",note:"Find the hidden word."},
+  {id:"bulls",name:"Bulls & Cows",note:"Crack the four-digit code."},
+  {id:"blob",name:"Blob Gamble",note:"Take a chance on the next blob.",path:"blob"},
+  {id:"maze",name:"Maze",note:"Find a route through the maze.",path:"maze"},
+  {id:"pixelquest",name:"PixelQuest",note:"Step into Dan’s pixel adventure.",path:"pixelquest"},
+  {id:"dogfight",name:"Dogfight",note:"Take control and stay airborne.",path:"dogfight"},
+  {id:"planeclash",name:"PlaneClash",note:"Ben’s arcade flight game.",path:"planeclash"},
+  {id:"eggchase",name:"Egg Chase",note:"Eat every crumb and escape the yolk patrol.",path:"eggchase"},
 ];
 const gameButtons=new Map();
 const port=byId("port-console"), portContainer=byId("port-container");
@@ -23,7 +23,7 @@ let playing=false;
 function number(value){return String(value).padStart(2,"0");}
 function move(delta) {
   const index=cartridges.findIndex(item=>item.id===active);
-  select(cartridges[(index+delta+cartridges.length)%cartridges.length].id,delta);
+  select(cartridges[(index+delta+cartridges.length)%cartridges.length].id);
 }
 function runGame() {
   if(closed || playing) return;
@@ -31,18 +31,18 @@ function runGame() {
   playing=true;select(active);
   byId(item.path?"port-title":active==="hangman"?"hang-title":"bulls-title").focus();
 }
-function select(game,direction=0) {
+function select(game) {
   active=game;
   const index=cartridges.findIndex(item=>item.id===game);
   const item=cartridges[index];
   const screen=byId("cabinet-screen");
   byId("slot-no").textContent=number(index+1);
-  byId("cart-symbol").textContent=item.symbol;
+
   byId("arcade-title").textContent=item.name;
   byId("cart-note").textContent=item.note;
   const cabinet=byId("cabinet");
   cabinet.dataset.cartridge=game;
-  if(direction) cabinet.dataset.stick=direction<0?"left":"right";
+
   cabinet.hidden=playing&&!closed;
   byId("play-cartridge").setAttribute("aria-controls",item.path?"port-console":game);
   screen.classList.remove("swap");
@@ -56,7 +56,7 @@ function select(game,direction=0) {
   else if(!portContainer.firstChild) {
     const url="./ports/"+item.path+"/index.html";
     byId("port-title").textContent=item.name;
-    byId("port-credit").textContent="CARTRIDGE "+number(index+1);
+    byId("port-credit").textContent="Cartridge "+number(index+1);
     byId("port-direct").href=url;
     const iframe=document.createElement("iframe");
     iframe.title=item.name+" game";
@@ -73,7 +73,7 @@ for(const [index,item] of cartridges.entries()){
   const label=document.createElement("span");
   label.textContent=number(index+1);
   button.append(label,document.createTextNode(item.name));
-  button.addEventListener("click",()=>select(item.id,index<cartridges.findIndex(entry=>entry.id===active)?-1:1));
+  button.addEventListener("click",()=>select(item.id));
   gameButtons.set(item.id,button);
   byId("cartridge-list").append(button);
 }

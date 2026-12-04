@@ -4,67 +4,64 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="The Eggengine community arcade. Play quick games straight from your browser.">
-<meta name="theme-color" content="#121a14">
+<meta name="theme-color" content="#1c1c18">
 <title>Eggengine Arcade</title>
 <link rel="icon" href="./egg.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./style.css">
 <script type="module" src="./arcade.mjs"></script>
 </head>
 <body>
-<header class="bar shell"><a class="brand" href="./"><span class="mark" aria-hidden="true"></span> Eggengine</a><a href="https://github.com/everyone-likes-eggs/Eggengine">GitHub <span aria-hidden="true">↗</span></a></header>
+<header class="bar shell"><a class="brand" href="./">Eggengine</a><a href="https://github.com/everyone-likes-eggs/Eggengine">GitHub</a></header>
 <main class="shell">
   <section class="stage" id="cabinet" aria-label="Arcade machine">
     <div class="stage-copy">
-      <p class="kicker serial"><span></span> SERIES 01 / WEB ARCADE</p>
-      <h1>Eggengine<br>Arcade<span>.</span></h1>
-      <p class="intro">The Eggengine crew’s original games, reloaded for your browser.</p>
-      <div id="cartridge-list" class="cartridge-list" aria-label="Game cartridges"></div><p class="hint"> <kbd>←</kbd> <kbd>→</kbd> select &nbsp; <kbd>Enter</kbd> play</p>
+      <h1>Eggengine Arcade</h1>
+      <p class="intro">Pick a cartridge. All eight games play in your browser.</p>
+      <div id="cartridge-list" class="cartridge-list" aria-label="Game cartridges"></div>
+      <p class="hint">Use the arrow keys to browse. Press Enter to play.</p>
     </div>
     <div class="cabinet">
-      <div class="marquee"><b aria-hidden="true">✦</b> EGG<span>ENGINE</span> <b aria-hidden="true">✦</b></div>
+      <div class="marquee">Eggengine <span>Free play</span></div>
       <div class="bezel">
         <div class="screen" id="cabinet-screen">
-          <div class="screen-top"><span>● CARTRIDGE <span id="slot-no">01</span></span><span id="slot-total"></span></div>
-          <div id="cart-symbol" aria-hidden="true" class="cart-symbol">A_</div>
-          <h2 id="arcade-title" aria-live="polite">Hangman</h2>
-          <p id="cart-note">Find the hidden word.</p>
+          <div class="screen-top"><span>Cartridge <span id="slot-no">01</span></span><span id="slot-total"></span></div>
+          <div class="screen-title"><h2 id="arcade-title" aria-live="polite">Hangman</h2><p id="cart-note">Find the hidden word.</p></div>
         </div>
       </div>
       <div class="deck">
-        <div class="stick" aria-hidden="true"><i></i></div>
         <div class="selectors" aria-label="Select cartridge">
-          <button type="button" id="previous-cartridge" aria-label="Previous cartridge">←</button>
-          <button type="button" id="next-cartridge" aria-label="Next cartridge">→</button>
+          <button type="button" id="previous-cartridge" aria-label="Previous cartridge">Previous</button>
+          <button type="button" id="next-cartridge" aria-label="Next cartridge">Next</button>
         </div>
-        <button class="play" id="play-cartridge" type="button" aria-controls="hangman">PLAY</button>
+        <button class="play" id="play-cartridge" type="button" aria-controls="hangman">Play</button>
       </div>
-      <div class="cab-bottom"><span>◼ EE-001</span><span>FREE PLAY</span></div>
+      <div class="cab-bottom"><span>Eggengine community</span><span>Web cabinet</span></div>
     </div>
   </section>
   <section id="arcade" aria-label="Game console">
     <p class="global-notice" id="arcade-notice" hidden></p>
     <noscript><p class="global-notice">These browser games need JavaScript. The original Python games are on GitHub.</p></noscript>
-    <section class="console" id="hangman" aria-labelledby="hang-title" hidden><button type="button" class="back" data-eject>← Cabinet</button>
-      <div class="console-title"><div><p class="kicker">CARTRIDGE 01</p><h3 id="hang-title" tabindex="-1">Hangman</h3></div><button type="button" data-reset="hangman" class="subtle">New word</button></div>
+    <section class="console" id="hangman" aria-labelledby="hang-title" hidden><button type="button" class="back" data-eject>Back to cabinet</button>
+      <div class="console-title"><div><h3 id="hang-title" tabindex="-1">Hangman</h3></div><button type="button" data-reset="hangman" class="subtle">New word</button></div>
       <p class="instructions">Guess a letter. Six wrong guesses ends the round.</p>
       <p id="word" class="word" aria-label="Hidden word"></p>
       <p id="hang-state" class="feedback" role="status"></p>
       <div class="keyboard" id="letters" aria-label="Letter choices"></div>
     </section>
-    <section class="console" id="bulls" aria-labelledby="bulls-title" hidden><button type="button" class="back" data-eject>← Cabinet</button>
-      <div class="console-title"><div><p class="kicker">CARTRIDGE 02 / ORIGINAL BY DAN</p><h3 id="bulls-title" tabindex="-1">Bulls &amp; Cows</h3></div><button type="button" data-reset="bulls" class="subtle">New code</button></div>
+    <section class="console" id="bulls" aria-labelledby="bulls-title" hidden><button type="button" class="back" data-eject>Back to cabinet</button>
+      <div class="console-title"><div><h3 id="bulls-title" tabindex="-1">Bulls &amp; Cows</h3></div><button type="button" data-reset="bulls" class="subtle">New code</button></div>
       <p class="instructions">A bull is the right digit in the right place. A cow is the right digit in the wrong place. Digits can repeat.</p>
-      <form id="guess-form"><label for="guess">Four-digit guess</label><div class="form-row"><input id="guess" name="guess" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="1234" pattern="[1-9][0-9]{3}" required><button type="submit">Guess</button></div></form>
+      <form id="guess-form"><label for="guess">Four-digit guess</label><div class="form-row"><input id="guess" name="guess" inputmode="numeric" autocomplete="off" maxlength="4" pattern="[1-9][0-9]{3}" required><button type="submit">Guess</button></div></form>
       <p id="bull-state" class="feedback" role="status"></p>
       <ol id="attempts" class="attempts" aria-label="Guess history"></ol>
     </section>
     <section class="console port-console" id="port-console" aria-labelledby="port-title" hidden>
-      <button type="button" class="back" data-eject>← Cabinet</button>
-      <div class="console-title"><div><p id="port-credit" class="kicker"></p><h3 id="port-title" tabindex="-1"></h3></div><a id="port-direct" class="subtle">Full page</a></div>
+      <button type="button" class="back" data-eject>Back to cabinet</button>
+      <div class="console-title"><div><h3 id="port-title" tabindex="-1"></h3><p id="port-credit"></p></div><a id="port-direct" class="subtle">Full page</a></div>
       <div id="port-container"></div>
     </section>
   </section>
 </main>
-<footer class="shell"><span>Made by the Eggengine community</span><span>Website setup prepared for <a href="https://vorrun.com/">Vorrun</a></span></footer>
+<footer class="shell"><span>Eggengine community</span><span>Hosting setup: <a href="https://vorrun.com/">Vorrun</a></span></footer>
 </body>
 </html>

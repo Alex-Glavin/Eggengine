@@ -1,0 +1,11 @@
+
+:root{color-scheme:dark;background:#1c1c18;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;scrollbar-color:#777263 #1c1c18}
+body{background:#1c1c18}
+::selection{background:#f3bd60;color:#231f1a}
+h1,h2,h3{letter-spacing:-.025em}
+button{min-height:44px;font-family:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid #f3bd60;outline-offset:3px}
+.eyebrow{display:none}
+.dpad,.pad{grid-template-columns:repeat(3,minmax(48px,1fr))}
+.dpad button,.pad button{font-size:.8rem}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto;animation:none!important;transition:none!important}}

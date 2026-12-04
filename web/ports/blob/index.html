@@ -13,14 +13,12 @@ small,.mono{font:700 10px/1.4 ui-monospace,monospace;letter-spacing:.13em;text-t
 .kicker{color:var(--mint);display:inline-block;margin-bottom:6px}.bank{padding:6px 12px;text-align:right;border:1px solid var(--line);border-radius:10px;min-width:108px;background:#101c2d}
 .bank strong{font:800 24px/1.15 ui-monospace,monospace;display:block;color:var(--mint)}
 .machine{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#101a2b}
-.tank{min-height:235px;position:relative;isolation:isolate;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 62%,#173854,transparent 70%),repeating-linear-gradient(0deg,#ffffff06 0 1px,transparent 1px 8px),#091321}
-.tank::before{content:"";position:absolute;width:64%;height:68%;border-radius:50%;border:1px dashed #789cc650;transform:scaleY(.7)}
+.tank{min-height:235px;position:relative;isolation:isolate;display:grid;place-items:center;overflow:hidden;background:#152b3a;position:absolute;width:64%;height:68%;border-radius:50%;border:1px dashed #789cc650;transform:scaleY(.7)}
 .tank::after{content:"";position:absolute;width:46%;height:46%;border-radius:50%;border:1px solid #789cc62e;transform:scaleY(.7)}
 .tank-label{position:absolute;top:13px;left:14px;color:#8eb1d1;z-index:2}.tank-index{position:absolute;bottom:12px;right:14px;color:#8eb1d1;z-index:2}
-.blob{position:relative;z-index:1;width:110px;height:89px;border-radius:55% 47% 43% 42% / 62% 56% 43% 38%;background:var(--color);background:radial-gradient(circle at 32% 18%,#fff9,transparent 35%),var(--color);box-shadow:inset 0 -12px 10px #11233a3d,0 0 42px color-mix(in srgb,var(--color),transparent 58%);transform-origin:center bottom;animation:float 3s ease-in-out infinite}
-.face{position:absolute;left:50%;top:52%;width:39px;height:30px;transform:translate(-50%,-46%);background:radial-gradient(circle at 8px 8px,#142134 0 3.5px,transparent 4px),radial-gradient(circle at 30px 8px,#142134 0 3.5px,transparent 4px)}
-.face::after{content:"";position:absolute;width:13px;height:7px;left:13px;top:16px;border:solid #142134;border-width:0 0 2px;border-radius:0 0 50% 50%}
-.tank[data-reveal="true"] .blob{animation:reveal .36s cubic-bezier(.2,.7,.2,1) both,float 3s .36s ease-in-out infinite}
+.blob{position:relative;z-index:1;width:110px;height:89px;border-radius:55% 47% 43% 42% / 62% 56% 43% 38%;background:var(--color);transform-origin:center bottom;animation:float 3s ease-in-out infinite}
+.face{position:absolute;left:50%;top:52%;width:39px;height:30px;transform:translate(-50%,-46%);background:none;position:absolute;width:13px;height:7px;left:13px;top:16px;border:solid #142134;border-width:0 0 2px;border-radius:0 0 50% 50%}
+.tank[data-reveal="true"] .blob{animation:reveal .22s ease-out both}
 @keyframes float{50%{transform:translateY(-8px) scale(1.02,.98)}}@keyframes reveal{0%{transform:scale(.63,1.12);opacity:.62}65%{transform:scale(1.11,.83)}100%{transform:scale(1)}}
 .console{padding:clamp(14px,3vw,24px);display:grid;align-content:center;gap:10px}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:0}.stats div{border:1px solid var(--line);padding:7px 8px;border-radius:7px}.stats dd{margin:2px 0 0;font-weight:700}.rarity{color:var(--color)}
 button{font:inherit;font-weight:800;cursor:pointer;border:1px solid var(--line);border-radius:8px;min-height:40px;padding:6px 10px;color:var(--ink);background:#192a42}
@@ -30,8 +28,8 @@ button:hover{background:#273d56}button:focus-visible{outline:3px solid #acf4cd;o
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(max-width:560px){.machine{grid-template-columns:1fr}.tank{min-height:174px}.blob{width:88px;height:72px}.console{gap:8px}main{padding:14px}.discover{margin-top:8px}}
 @media(prefers-reduced-motion:reduce){*,*::after,*::before{animation:none!important}}
-</style>
-</head>
+.face::before{content:"";position:absolute;top:4px;left:5px;width:7px;height:7px;background:#142134;border-radius:50%;box-shadow:22px 0 #142134}</style>
+<link rel="stylesheet" href="../chrome.css"></head>
 <body>
 <main>
 <header><div><small class="kicker">EGGENGINE · SPECIMEN LAB</small><h1>Blob Gamble</h1></div><div class="bank"><small>Lab coins</small><strong id="total">0</strong></div></header>

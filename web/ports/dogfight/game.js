@@ -49,9 +49,8 @@ function txt(str,x,y,col='#edf9ff',size=21,align='left'){c.fillStyle=col;c.font=
 function dot(x,y,r,col){c.beginPath();c.fillStyle=col;c.arc(x,y,r,0,Math.PI*2);c.fill()}
 function bar(x,y,w,h,v,col){c.fillStyle='#152a3f';c.fillRect(x,y,w,h);c.fillStyle=col;c.fillRect(x,y,w*v/100,h);c.strokeStyle='#345673';c.strokeRect(x,y,w,h)}
 function render(){
- const bg=c.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#102b44');bg.addColorStop(1,'#070f22');c.fillStyle=bg;c.fillRect(0,0,W,H);
+ c.fillStyle="#132439";c.fillRect(0,0,W,H);
  c.strokeStyle='#7096b124';for(let x=0;x<=W;x+=60){c.beginPath();c.moveTo(x,0);c.lineTo(x,H);c.stroke()}for(let y=0;y<=H;y+=60){c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke()}
- for(const [x,y,r] of clouds){c.beginPath();c.fillStyle='#2b587331';c.ellipse(x,y,r,r*.36,0,0,Math.PI*2);c.fill()}
  for(const j of jets){
   j.trail.forEach(([x,y,r],i)=>dot(x,y,Math.max(.6,r*i/24),j.col+'44'));
   if(j.hp>0){c.save();c.translate(j.x,j.y);c.rotate(j.a*rad);c.fillStyle=j.col;c.strokeStyle='#f2fcff';c.lineWidth=2;c.beginPath();c.moveTo(25,0);c.lineTo(-17,-16);c.lineTo(-9,0);c.lineTo(-17,16);c.closePath();c.fill();c.stroke();c.restore()}
