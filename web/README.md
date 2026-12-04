@@ -1,6 +1,6 @@
 # Eggengine web arcade
 
-The arcade is a standalone static site with the seven distinct Eggengine games playable in-browser: Hangman, Bulls & Cows, Blob Gamble, Maze, PixelQuest, Dogfight, and PlaneClash. The browser ports adapt the original mechanics and preserve creator credits. The original Python files and launcher are unchanged.
+The arcade is a standalone static site with the seven distinct Eggengine games playable in-browser: Hangman, Bulls & Cows, Blob Gamble, Maze, PixelQuest, Dogfight, and PlaneClash. The browser ports adapt the original mechanics and preserve creator credits. Egg Chase is an eighth, original bonus cartridge inspired by classic maze-chase games. The original Python files and launcher are unchanged.
 
 Use the numbered cartridge list or the cabinet arrows (keyboard left/right also work) to choose a game, then press Play. The larger games load on demand only while selected; Full page opens the original browser port on its own. The separate desktop chat utility is not a game and is not included.
 ## Local preview
@@ -11,7 +11,7 @@ From the repository root:
 python -m http.server 8000 --bind 127.0.0.1 --directory web
 ```
 
-Open http://127.0.0.1:8000/. No Python dependencies, Node build, login or configuration are needed to play. Run the game-logic and integration tests with `node --test web/games.test.mjs`.
+Open http://127.0.0.1:8000/. No Python dependencies, Node build, login or configuration are needed to play. Run the game-logic and integration tests with `node --test web/games.test.mjs web/eggchase.test.mjs`.
 
 ## Set up Vorrun when you're ready to publish
 

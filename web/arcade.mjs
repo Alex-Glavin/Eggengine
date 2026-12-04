@@ -15,6 +15,7 @@ const cartridges=[
   {id:"pixelquest",name:"PixelQuest",symbol:"✹",note:"Step into Dan’s pixel adventure.",path:"pixelquest"},
   {id:"dogfight",name:"Dogfight",symbol:"◄",note:"Take control and stay airborne.",path:"dogfight"},
   {id:"planeclash",name:"PlaneClash",symbol:"▲",note:"Ben’s arcade flight game.",path:"planeclash"},
+  {id:"eggchase",name:"Egg Chase",symbol:"●",note:"Eat every crumb and escape the yolk patrol.",path:"eggchase"},
 ];
 const gameButtons=new Map();
 const port=byId("port-console"), portContainer=byId("port-container");
